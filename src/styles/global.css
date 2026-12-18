@@ -1,0 +1,132 @@
+/* ------------------------------------------------------------
+   Site-wide styles
+   Colours come from the owner's mural photo: the blue and the deep red only.
+   Both pass accessibility contrast rules on white at any text size.
+   ------------------------------------------------------------ */
+:root {
+  --blue: #113076;        /* text, headings, links (12.3:1 on white) */
+  --red: #B92B20;         /* labels, buttons, accents (6.1:1 on white) */
+  --red-dark: #93221A;    /* button hover */
+  --white: #FFFFFF;
+  --mist: #F5F5F7;        /* light grey for alternating sections */
+  --line: #DADCE5;        /* thin dividers */
+  --muted: #4A5675;       /* secondary text (7.4:1 on white) */
+
+  /* The device's own font: Apple's San Francisco on iPhone/Mac, Segoe UI on Windows */
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --max: 68rem;          /* widest a page gets */
+  --read: 42rem;         /* comfortable reading width */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--blue);
+  background: var(--white);
+}
+
+h1, h2, h3 { line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 0.5em; font-weight: 700; }
+h1 { font-size: clamp(2.25rem, 6vw, 4rem); }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); }
+h3 { font-size: 1.3rem; letter-spacing: -0.01em; }
+p { margin: 0 0 1em; }
+
+a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { color: var(--red); }
+
+/* Clear, visible keyboard focus everywhere */
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 4px; }
+
+/* Skip link: hidden until a keyboard user tabs to it */
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem; z-index: 10;
+  background: var(--blue); color: var(--white); padding: 0.75rem 1rem; border-radius: 8px;
+}
+.skip-link:focus { top: 1rem; color: var(--white); }
+
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
+.read { max-width: var(--read); }
+
+/* ---------- Header ---------- */
+.site-header { border-bottom: 1px solid var(--line); background: var(--white); }
+.site-header .wrap {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0.25rem 1.5rem; min-height: 4rem; padding-top: 0.5rem; padding-bottom: 0.5rem;
+}
+.site-name { font-weight: 700; font-size: 1.1rem; text-decoration: none; letter-spacing: -0.01em; }
+.site-nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0 0.25rem; margin: 0; padding: 0; }
+.site-nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.75rem;
+  text-decoration: none; font-size: 0.98rem; border-radius: 8px;
+}
+.site-nav a[aria-current="page"] { color: var(--red); font-weight: 600; }
+
+/* ---------- Sections ---------- */
+main { display: block; }
+.section { padding: clamp(3rem, 8vw, 6rem) 0; }
+.section--mist { background: var(--mist); }
+.hero { padding: clamp(4rem, 12vw, 8rem) 0 clamp(3rem, 8vw, 5rem); }
+.lede { font-size: clamp(1.15rem, 2.2vw, 1.4rem); color: var(--muted); max-width: var(--read); }
+.eyebrow {
+  display: block; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--red); margin-bottom: 0.75rem;
+}
+
+/* ---------- Buttons ---------- */
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+.button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+  padding: 0.7rem 1.5rem; border-radius: 999px; font-weight: 600; text-decoration: none;
+  background: var(--red); color: var(--white); border: 2px solid var(--red);
+}
+.button:hover { background: var(--red-dark); border-color: var(--red-dark); color: var(--white); }
+.button--quiet { background: transparent; color: var(--blue); border-color: var(--blue); }
+.button--quiet:hover { background: var(--blue); border-color: var(--blue); color: var(--white); }
+
+/* ---------- Article cards ---------- */
+.cards { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.card {
+  position: relative; display: flex; flex-direction: column; height: 100%;
+  background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 1.75rem;
+}
+.card h3 { margin-bottom: 0.6rem; }
+.card h3 a { text-decoration: none; }
+/* The whole card is clickable, but only the title is a link for screen readers */
+.card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 18px; }
+.card:hover { border-color: var(--blue); }
+.card p { color: var(--muted); }
+.card .more { margin-top: auto; font-weight: 600; color: var(--red); }
+
+/* ---------- Article page ---------- */
+.article-head { padding: clamp(3rem, 9vw, 6rem) 0 2rem; }
+.context { font-size: clamp(1.15rem, 2.2vw, 1.35rem); color: var(--muted); }
+.extract { border-left: 4px solid var(--red); padding: 0.25rem 0 0.25rem 1.5rem; margin: 0; }
+.extract-label { display: block; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--red); margin-bottom: 1rem; }
+.back { display: inline-flex; align-items: center; min-height: 44px; margin-top: 2.5rem; }
+.article-body { padding-bottom: clamp(3rem, 8vw, 6rem); }
+
+/* ---------- Placeholders: content the owner still needs to supply ---------- */
+.placeholder {
+  background: #FFF4D6; color: #5C3D00; border: 1px dashed #B58100;
+  border-radius: 6px; padding: 0.05em 0.35em; font-weight: 600;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+
+/* ---------- Footer ---------- */
+.site-footer { border-top: 1px solid var(--line); padding: 2rem 0; font-size: 0.95rem; color: var(--muted); }
+.site-footer .wrap { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: space-between; align-items: center; }
+.site-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+.h3-style { font-size: 1.3rem; letter-spacing: -0.01em; }
+.contact-list { list-style: none; padding: 0; margin: 2rem 0 0; font-size: 1.15rem; display: grid; gap: 0.75rem; }

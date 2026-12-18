@@ -1,0 +1,28 @@
+---
+// Home page
+import Base from '../layouts/Base.astro';
+import ArticleCards from '../components/ArticleCards.astro';
+import { getArticles } from '../lib/articles';
+
+const articles = await getArticles();
+---
+<Base title="[YOUR NAME]">
+  <section class="hero">
+    <div class="wrap">
+      <h1><span class="placeholder">[YOUR ONE-LINE INTRODUCTION]</span></h1>
+      <p class="lede"><span class="placeholder">[A SENTENCE OR TWO ABOUT THE WRITING YOU DO]</span></p>
+      <div class="actions">
+        <a class="button" href="/articles/">See my articles</a>
+        <a class="button button--quiet" href="/contact/">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist" aria-labelledby="selected-work">
+    <div class="wrap">
+      <span class="eyebrow">Selected work</span>
+      <h2 id="selected-work">Articles</h2>
+      <ArticleCards articles={articles} />
+    </div>
+  </section>
+</Base>

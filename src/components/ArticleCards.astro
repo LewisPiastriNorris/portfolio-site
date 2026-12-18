@@ -1,0 +1,23 @@
+---
+// A grid of article cards, used on the Home and Articles pages.
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  articles: CollectionEntry<'articles'>[];
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { articles, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+---
+<ul class="cards">
+  {articles.map((article) => (
+    <li>
+      <article class="card">
+        <Heading class="h3-style"><a href={`/articles/${article.id}/`}>{article.data.title}</a></Heading>
+        <p>{article.data.context}</p>
+        <span class="more" aria-hidden="true">Read the extract →</span>
+      </article>
+    </li>
+  ))}
+</ul>

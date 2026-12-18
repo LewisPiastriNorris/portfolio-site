@@ -1,0 +1,37 @@
+---
+// One page per article. Astro builds a page for every file in src/content/articles/.
+import Base from '../../layouts/Base.astro';
+import { render } from 'astro:content';
+import { getArticles } from '../../lib/articles';
+
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  return articles.map((article) => ({ params: { id: article.id }, props: { article } }));
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+---
+<Base title={article.data.title} description={article.data.context}>
+  <article>
+    <header class="article-head">
+      <div class="wrap read">
+        <h1>{article.data.title}</h1>
+        <p class="context">{article.data.context}</p>
+      </div>
+    </header>
+
+    <section class="wrap read article-body" aria-labelledby="extract-label">
+      <span class="extract-label" id="extract-label">Article extract</span>
+      <blockquote class="extract">
+        <Content />
+      </blockquote>
+
+      <div class="actions">
+        <a class="button" href={article.data.link}>Read the published version</a>
+      </div>
+
+      <a class="back" href="/articles/">← All articles</a>
+    </section>
+  </article>
+</Base>
