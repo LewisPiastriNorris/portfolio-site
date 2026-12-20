@@ -168,21 +168,45 @@ main { display: block; }
 .about-list li::marker { color: var(--red); }
 
 /* Testimonials carousel.
-   Without JavaScript, all three quotes show one under another.
-   With it (the small script on the About page), one quote shows at a time,
-   moves on every 8 seconds, and visitors can step through with the arrows or dots. */
+   The three quotes sit in the same spot (the tallest sets the height, so nothing jumps).
+   With JavaScript (the small script on the About page): one quote at a time, moves on
+   every 8 seconds, and visitors can step through with the arrows or dots.
+   Without JavaScript: the same 8-second rotation runs on CSS alone, pausing on hover. */
 .quotes { margin-top: clamp(3rem, 7vw, 4.5rem); background: var(--mist); border-radius: 18px; padding: clamp(1.75rem, 4vw, 2.75rem); }
 .quotes__track { display: grid; }
-.quote { margin: 0; }
+.quote { grid-area: 1 / 1; margin: 0; }
 .quote blockquote { margin: 0 0 1.25rem; font-size: clamp(1.1rem, 2vw, 1.3rem); line-height: 1.55; }
 .quote blockquote p { margin: 0; }
 .quote figcaption { font-weight: 600; color: var(--red); }
-.quote + .quote { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--line); }
 .quotes__controls { display: none; }
 
-/* Carousel mode: all three sit in the same spot; the tallest sets the height so nothing jumps */
+/* No-JavaScript rotation. Negative delays start each quote partway through the
+   24-second cycle, so quote 1 shows first, then 2, then 3. */
+.quotes:not(.is-carousel) .quote { animation: quote-cycle 24s ease-in-out infinite; }
+.quotes:not(.is-carousel) .quote:nth-child(2) { animation-delay: -16s; }
+.quotes:not(.is-carousel) .quote:nth-child(3) { animation-delay: -8s; }
+.quotes:not(.is-carousel):hover .quote { animation-play-state: paused; }
+/* Devices set to reduce motion: still rotates, but as a gentle fade with no sliding */
+@media (prefers-reduced-motion: reduce) {
+  .quotes:not(.is-carousel) .quote { animation: quote-fade 24s linear infinite !important; }
+  .quotes:not(.is-carousel) .quote:nth-child(2) { animation: quote-fade 24s linear -16s infinite !important; }
+  .quotes:not(.is-carousel) .quote:nth-child(3) { animation: quote-fade 24s linear -8s infinite !important; }
+  .quotes:not(.is-carousel):hover .quote { animation-play-state: paused !important; }
+}
+@keyframes quote-cycle {
+  0%     { opacity: 0; transform: translateX(1.5rem); }
+  4%     { opacity: 1; transform: none; }
+  29%    { opacity: 1; transform: none; }
+  33.3%  { opacity: 0; transform: translateX(-1.5rem); }
+  100%   { opacity: 0; }
+}
+@keyframes quote-fade {
+  0%, 33.3%, 100% { opacity: 0; }
+  4%, 29%         { opacity: 1; }
+}
+
+/* JavaScript carousel mode */
 .quotes.is-carousel .quote {
-  grid-area: 1 / 1; margin: 0; padding: 0; border: 0;
   opacity: 0; visibility: hidden; transform: translateX(1.5rem);
   transition: opacity 0.7s ease, transform 0.7s ease, visibility 0s linear 0.7s;
 }
