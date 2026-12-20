@@ -46,19 +46,24 @@ const quotes = [
             {points.map((point) => <li>{point}</li>)}
           </ul>
 
-          <!-- Slow carousel: no JavaScript. Pauses when hovered; shows all three stacked
-               for visitors whose device asks for reduced motion. -->
-          <section class="quotes" aria-label="Testimonials">
+          <!-- Testimonials carousel: moves on every 8 seconds; visitors can also use the
+               arrows or dots. Pauses while hovered or while a control has keyboard focus.
+               For visitors whose device asks for reduced motion it never moves by itself. -->
+          <section class="quotes" aria-label="Testimonials" data-quotes>
             <div class="quotes__track">
-              {quotes.map((q) => (
-                <figure class="quote">
+              {quotes.map((q, i) => (
+                <figure class="quote" id={`quote-${i + 1}`}>
                   <blockquote><p>{q.text}</p></blockquote>
                   <figcaption>{q.by}</figcaption>
                 </figure>
               ))}
             </div>
-            <div class="quotes__dots" aria-hidden="true">
-              {quotes.map(() => <span></span>)}
+            <div class="quotes__controls">
+              <button type="button" class="quotes__arrow" data-prev aria-label="Previous quote">‹</button>
+              {quotes.map((_, i) => (
+                <button type="button" class="quotes__dot" data-dot={i} aria-label={`Show quote ${i + 1} of ${quotes.length}`} aria-controls={`quote-${i + 1}`}></button>
+              ))}
+              <button type="button" class="quotes__arrow" data-next aria-label="Next quote">›</button>
             </div>
           </section>
 
@@ -70,3 +75,49 @@ const quotes = [
     </div>
   </div>
 </Base>
+
+<script>
+  // Testimonials carousel. This is the only JavaScript on the site.
+  const root = document.querySelector('[data-quotes]');
+  if (root) {
+    const quotes = [...root.querySelectorAll('.quote')];
+    const dots = [...root.querySelectorAll('[data-dot]')];
+    const stayStill = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const SECONDS = 8;
+    let current = 0;
+    let timer;
+    let paused = false;
+
+    function show(n) {
+      current = (n + quotes.length) % quotes.length;
+      quotes.forEach((q, i) => {
+        const on = i === current;
+        q.classList.toggle('is-active', on);
+        q.toggleAttribute('inert', !on);
+      });
+      dots.forEach((d, i) => d.setAttribute('aria-current', String(i === current)));
+    }
+
+    function start() {
+      clearInterval(timer);
+      if (!stayStill && !paused) timer = setInterval(() => show(current + 1), SECONDS * 1000);
+    }
+
+    root.classList.add('is-carousel');
+    show(0);
+    start();
+
+    // Clicking a control moves straight there and restarts the 8-second clock
+    root.querySelector('[data-prev]').addEventListener('click', () => { show(current - 1); start(); });
+    root.querySelector('[data-next]').addEventListener('click', () => { show(current + 1); start(); });
+    dots.forEach((d, i) => d.addEventListener('click', () => { show(i); start(); }));
+
+    // Pause while someone is reading (mouse over it) or using the controls with a keyboard
+    root.addEventListener('mouseenter', () => { paused = true; clearInterval(timer); });
+    root.addEventListener('mouseleave', () => { paused = false; start(); });
+    root.addEventListener('focusin', () => { paused = true; clearInterval(timer); });
+    root.addEventListener('focusout', (e) => {
+      if (!root.contains(e.relatedTarget)) { paused = false; start(); }
+    });
+  }
+</script>
