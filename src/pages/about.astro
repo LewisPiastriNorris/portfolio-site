@@ -31,33 +31,42 @@ const quotes = [
 ];
 ---
 <Base title="About">
-  <section class="hero">
-    <div class="wrap read">
-      <span class="eyebrow">About</span>
-      <h1 class="about-title">Hi, I’m Sam. Here’s a little bit about me:</h1>
-      <ul class="about-list">
-        {points.map((point) => <li>{point}</li>)}
-      </ul>
+  <div class="split">
+    <!-- Left third: the mural photo, same treatment as the home and contact pages -->
+    <div class="split__photo">
+      <img src="/images/mural.jpg" alt="" width="870" height="1411" />
+    </div>
 
-      <!-- Slow carousel: no JavaScript. Pauses when hovered; shows all three stacked
-           for visitors whose device asks for reduced motion. -->
-      <section class="quotes" aria-label="Testimonials">
-        <div class="quotes__track">
-          {quotes.map((q) => (
-            <figure class="quote">
-              <blockquote><p>{q.text}</p></blockquote>
-              <figcaption>{q.by}</figcaption>
-            </figure>
-          ))}
-        </div>
-        <div class="quotes__dots" aria-hidden="true">
-          {quotes.map(() => <span></span>)}
+    <div class="split__content">
+      <section class="hero">
+        <div class="wrap read">
+          <span class="eyebrow">About</span>
+          <h1 class="about-title">Hi, I’m Sam. Here’s a little bit about me:</h1>
+          <ul class="about-list">
+            {points.map((point) => <li>{point}</li>)}
+          </ul>
+
+          <!-- Slow carousel: no JavaScript. Pauses when hovered; shows all three stacked
+               for visitors whose device asks for reduced motion. -->
+          <section class="quotes" aria-label="Testimonials">
+            <div class="quotes__track">
+              {quotes.map((q) => (
+                <figure class="quote">
+                  <blockquote><p>{q.text}</p></blockquote>
+                  <figcaption>{q.by}</figcaption>
+                </figure>
+              ))}
+            </div>
+            <div class="quotes__dots" aria-hidden="true">
+              {quotes.map(() => <span></span>)}
+            </div>
+          </section>
+
+          <div class="actions">
+            <a class="button" href="/contact/">Get in touch</a>
+          </div>
         </div>
       </section>
-
-      <div class="actions">
-        <a class="button" href="/contact/">Get in touch</a>
-      </div>
     </div>
-  </section>
+  </div>
 </Base>
