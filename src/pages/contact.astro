@@ -3,15 +3,25 @@
 import Base from '../layouts/Base.astro';
 ---
 <Base title="Contact">
-  <section class="hero">
-    <div class="wrap read">
-      <span class="eyebrow">Contact</span>
-      <h1>Get in touch</h1>
-      <p class="lede"><span class="placeholder">[A SHORT INVITATION TO GET IN TOUCH]</span></p>
-      <ul class="contact-list">
-        <li>Email: <span class="placeholder">[YOUR EMAIL ADDRESS]</span></li>
-        <li>LinkedIn: <span class="placeholder">[YOUR LINKEDIN PROFILE LINK]</span></li>
-      </ul>
+  <div class="split">
+    <!-- Left third: the mural photo, same treatment as the home page -->
+    <div class="split__photo">
+      <img src="/images/mural.jpg" alt="" width="870" height="1411" />
     </div>
-  </section>
+
+    <div class="split__content">
+      <section class="hero">
+        <div class="wrap read">
+          <span class="eyebrow">Contact</span>
+          <h1>Let's connect!</h1>
+          <ul class="contact-list">
+            <li><a href="tel:+16032649146">603-264-9146</a></li>
+            <li><a href="mailto:Samantha.d.keefe@gmail.com">Samantha.d.keefe@gmail.com</a></li>
+            <li><a href="https://www.linkedin.com/in/sam-keefe-894a1865/">LinkedIn</a></li>
+          </ul>
+          <p class="contact-note">Feel free to request samples of other content, including press releases, webpages, sell sheets, etc.</p>
+        </div>
+      </section>
+    </div>
+  </div>
 </Base>

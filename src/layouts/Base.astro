@@ -10,16 +10,17 @@ interface Props {
 const { title, description = 'Writing portfolio' } = Astro.props;
 
 // Your name appears in the header, browser tab and footer. Replace it here once.
-const siteName = '[YOUR NAME]';
+const siteName = "Sam Keefe's Portfolio";
 
 const nav = [
-  { href: '/articles/', label: 'Articles' },
+  { href: '/', label: 'Home' },
   { href: '/about/', label: 'About' },
   { href: '/contact/', label: 'Contact' },
 ];
 
 const path = Astro.url.pathname;
-const isCurrent = (href: string) => path === href || path.startsWith(href);
+// Home is only highlighted on the home page itself; other items also cover pages inside them.
+const isCurrent = (href: string) => href === '/' ? path === '/' : path.startsWith(href);
 const pageTitle = title === siteName ? siteName : `${title} | ${siteName}`;
 ---
 <!doctype html>
@@ -57,7 +58,7 @@ const pageTitle = title === siteName ? siteName : `${title} | ${siteName}`;
 
     <footer class="site-footer">
       <div class="wrap">
-        <span>© {new Date().getFullYear()} {siteName}</span>
+        <span>© {new Date().getFullYear()} Sam Keefe</span>
         <a href="/privacy/">Privacy</a>
       </div>
     </footer>

@@ -81,7 +81,9 @@ Their main goal is to **learn how to track how their content performs**.
 
 ## Hosting decisions
 - **GitHub repository:** private (owner's choice). The owner creates their own GitHub account and repository.
-- **Going live (assumed, not confirmed):** connect GitHub now, but don't import into Vercel until the placeholders are filled and the Privacy page is final. Importing a project into Vercel publishes it straight away, so ask before that step.
+- **GitHub repository:** https://github.com/LewisPiastriNorris/portfolio-site (private). Files pushed Dec 18, 2026.
+- **Going live (owner's decision, Dec 18, 2026):** publish on Vercel now, with placeholders still showing, so the owner can update the live site as they go. Every push to `main` on GitHub updates the live site automatically.
+- **Analytics:** not turned on yet. Ask first, and update the Privacy page before or at the same time.
 
 ## How the project is organised (plain English)
 - `src/content/articles/`: one Markdown file per article. Add an article by copying an existing file and changing it.

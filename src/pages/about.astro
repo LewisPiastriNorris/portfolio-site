@@ -1,14 +1,60 @@
 ---
 // About page
 import Base from '../layouts/Base.astro';
+
+// Bullet points, in Sam's words. Add, remove or reorder lines here.
+const points = [
+  '8+ years of professional copywriting and marketing experience.',
+  'Strong writing, editing, and proofreading abilities.',
+  'Skilled at maintaining brand voice and style guide compliance.',
+  'Practiced in using AI responsibly to increase efficiency in writing projects.',
+  'Current on SEO/AEO best practices and experienced with leading SEO software.',
+  'Writes press releases, blog posts (for optimized SEO/AEO value), case studies, eBooks, website copy, sales emails, sell sheets, and other marketing materials.',
+  'Proficient with project management and collaboration software (Asana, ADO, Microsoft Teams, etc.).',
+  'Loves Levain cookies, lifting, and reading.',
+];
+
+// Testimonials for the slow carousel, exactly as given.
+const quotes = [
+  {
+    text: '“Sam is a rare find. She’s one of the most proactive and reliable content writers I’ve ever partnered with. She doesn’t just nail the brief, she shows up with smart, unexpected ideas that elevate the story. Talent aside, she brings great energy and excitement.”',
+    by: '– Amanda Jayachandran, Former Manager',
+  },
+  {
+    text: '“Sam consistently put forth compelling content. She came to meetings prepared with ideas, was the first person to volunteer when anything needed to be done, and proactively checked in to see if there was anything she could do to be of help.”',
+    by: '– Janett Mandell, Former Coworker',
+  },
+  {
+    text: '“Sam really understands how to write optimized content, and how to build an article that performs well both in Google and in AI answers. She’s an excellent content creator: enthusiastic, intelligent, and always in good humor. Her content works, and she is a pleasure to work with.”',
+    by: '– Brendan Walsh, AI Entrepreneur/Former Coworker',
+  },
+];
 ---
 <Base title="About">
   <section class="hero">
     <div class="wrap read">
       <span class="eyebrow">About</span>
-      <h1><span class="placeholder">[YOUR ABOUT HEADLINE]</span></h1>
-      <p class="lede"><span class="placeholder">[YOUR BIO, IN YOUR OWN WORDS]</span></p>
-      <p><span class="placeholder">[THE KIND OF ROLE YOU'RE LOOKING FOR]</span></p>
+      <h1 class="about-title">Hi, I’m Sam. Here’s a little bit about me:</h1>
+      <ul class="about-list">
+        {points.map((point) => <li>{point}</li>)}
+      </ul>
+
+      <!-- Slow carousel: no JavaScript. Pauses when hovered; shows all three stacked
+           for visitors whose device asks for reduced motion. -->
+      <section class="quotes" aria-label="Testimonials">
+        <div class="quotes__track">
+          {quotes.map((q) => (
+            <figure class="quote">
+              <blockquote><p>{q.text}</p></blockquote>
+              <figcaption>{q.by}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <div class="quotes__dots" aria-hidden="true">
+          {quotes.map(() => <span></span>)}
+        </div>
+      </section>
+
       <div class="actions">
         <a class="button" href="/contact/">Get in touch</a>
       </div>

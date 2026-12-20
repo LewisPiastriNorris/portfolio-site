@@ -1,18 +1,5 @@
 ---
-// The list of all articles
-import Base from '../../layouts/Base.astro';
-import ArticleCards from '../../components/ArticleCards.astro';
-import { getArticles } from '../../lib/articles';
-
-const articles = await getArticles();
+// The separate Articles page has been removed. All articles are listed on the home page,
+// so anyone who visits /articles/ is sent there instead.
+return Astro.redirect('/');
 ---
-<Base title="Articles">
-  <section class="hero">
-    <div class="wrap">
-      <span class="eyebrow">Portfolio</span>
-      <h1>Articles</h1>
-      <p class="lede"><span class="placeholder">[OPTIONAL: A SENTENCE INTRODUCING YOUR ARTICLES]</span></p>
-      <ArticleCards articles={articles} headingLevel="h2" />
-    </div>
-  </section>
-</Base>
